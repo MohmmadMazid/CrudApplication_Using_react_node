@@ -36,6 +36,12 @@ router.put("/:id",async(req,res)=>{
     res.send({success:true})
 })
 
+router.delete("/:id",async(req,res)=>{
+    const {id} = req.params;
+    const data  = await Student.findByIdAndDelete(id);
+    res.send(data,{success:true,status:200})
+})
+
 
 
 module.exports = router;

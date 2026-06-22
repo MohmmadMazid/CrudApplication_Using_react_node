@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import { NavLink } from "react-router-dom";
+import DeleteButton from "../components/DeleteButton";
 
 const Home = () => {
   const [students, setStudents] = useState([]);
@@ -35,6 +36,7 @@ const Home = () => {
                   {student.subjects.join(", ")}
                 </p>
                 <NavLink to={`/student/${student._id}`}>update info</NavLink>
+                <DeleteButton id={student._id}>Delete</DeleteButton>
               </div>
             );
           })}
